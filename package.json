@@ -1,0 +1,37 @@
+{
+  "name": "stewardcheck",
+  "version": "0.1.0",
+  "description": "A zero-dependency repository maintenance health auditor.",
+  "type": "module",
+  "bin": {
+    "stewardcheck": "./bin/stewardcheck.mjs"
+  },
+  "scripts": {
+    "check": "node ./bin/stewardcheck.mjs . --fail-under 80",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "open-source",
+    "maintainer",
+    "repository-health",
+    "github-action",
+    "cli"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EricXiang400/stewardcheck.git"
+  },
+  "bugs": {
+    "url": "https://github.com/EricXiang400/stewardcheck/issues"
+  },
+  "homepage": "https://github.com/EricXiang400/stewardcheck#readme",
+  "files": [
+    "action.yml",
+    "bin",
+    "src"
+  ]
+}

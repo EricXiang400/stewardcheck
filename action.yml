@@ -1,0 +1,18 @@
+name: StewardCheck
+description: Audit repository maintenance readiness and publish a GitHub step summary.
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  fail-under:
+    description: Fail when the health score is below this number.
+    required: false
+    default: "70"
+runs:
+  using: composite
+  steps:
+    - name: Run StewardCheck
+      shell: bash
+      run: |
+        node "$GITHUB_ACTION_PATH/bin/stewardcheck.mjs" "$GITHUB_WORKSPACE" --format markdown --output "$RUNNER_TEMP/stewardcheck.md" --fail-under "${{ inputs.fail-under }}"
+        cat "$RUNNER_TEMP/stewardcheck.md" >> "$GITHUB_STEP_SUMMARY"

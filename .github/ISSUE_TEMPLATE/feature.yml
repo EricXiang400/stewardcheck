@@ -1,0 +1,19 @@
+name: Feature request
+description: Propose a focused check or workflow improvement.
+title: "feature: "
+labels: [enhancement, triage]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Maintainer problem
+      description: What recurring maintenance problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Observable evidence
+      description: What repository evidence can StewardCheck inspect reliably?
+    validations:
+      required: true
